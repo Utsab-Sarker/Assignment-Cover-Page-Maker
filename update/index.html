@@ -52,52 +52,102 @@
             line-height: 1.6;
         }
 
-        /* Header */
-        .site-header {
-            background: var(--card-bg);
-            border-bottom: 1px solid var(--border-color);
-            padding: 16px 24px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-            position: sticky;
-            top: 0;
-            z-index: 20;
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 28px auto 40px;
+            padding: 0 16px;
+            flex: 1;
         }
 
-        .header-inner {
-            max-width: 900px;
-            margin: 0 auto;
+        /* Developer Profile Card */
+        .developer-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px 26px;
+            box-shadow: var(--shadow);
+            margin-bottom: 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 20px;
+            flex-wrap: wrap;
         }
 
-        .header-brand {
+        .developer-main {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 18px;
+            flex: 1;
+            min-width: 260px;
         }
 
-        .header-logo {
-            width: 46px;
-            height: 46px;
-            object-fit: contain;
+        .developer-avatar {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2.5px solid var(--gold);
+            background-color: var(--bg-color);
+            flex-shrink: 0;
         }
 
-        .header-text h1 {
-            font-size: 17px;
-            font-weight: 700;
+        .developer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .developer-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
             color: var(--primary-light);
-            letter-spacing: -0.3px;
         }
 
-        .header-text p {
-            font-size: 12.5px;
-            font-weight: 500;
+        .developer-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.25;
+        }
+
+        .developer-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 18px;
+            margin-top: 6px;
+            font-size: 13px;
             color: var(--text-muted);
         }
 
-        .header-actions {
+        .developer-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .developer-meta-item i {
+            color: var(--primary-light);
+            font-size: 12.5px;
+        }
+
+        .developer-meta-item a {
+            color: inherit;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .developer-meta-item a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+
+        .developer-controls {
             display: flex;
             align-items: center;
             gap: 10px;
@@ -138,15 +188,6 @@
 
         .theme-toggle:hover {
             border-color: var(--primary-light);
-        }
-
-        /* Main Container */
-        .container {
-            max-width: 900px;
-            width: 100%;
-            margin: 28px auto 40px;
-            padding: 0 16px;
-            flex: 1;
         }
 
         /* Release Hero Card */
@@ -406,33 +447,17 @@
             margin-right: 5px;
         }
 
-        /* Footer */
-        .site-footer {
-            background: var(--card-bg);
-            border-top: 1px solid var(--border-color);
-            text-align: center;
-            padding: 20px;
-            font-size: 13.5px;
-            color: var(--text-muted);
-            margin-top: auto;
-        }
-
-        .site-footer a {
-            color: var(--primary-light);
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .site-footer a:hover {
-            text-decoration: underline;
-        }
-
         @media (max-width: 600px) {
-            .header-text h1 {
-                font-size: 14.5px;
-            }
+            .developer-card,
             .release-hero {
                 padding: 20px;
+            }
+            .developer-avatar {
+                width: 64px;
+                height: 64px;
+            }
+            .developer-name {
+                font-size: 18px;
             }
             .update-card {
                 padding: 18px;
@@ -442,34 +467,45 @@
 </head>
 <body data-theme="light">
 
-<header class="site-header">
-    <div class="header-inner">
-        <div class="header-brand">
-            <img src="https://upload.wikimedia.org/wikipedia/en/3/30/Rajshahi-new-govt-degree-college-logo.png"
-                 alt="NGDC Logo"
-                 class="header-logo">
-            <div class="header-text">
-                <h1>NEW GOVT. DEGREE COLLEGE, RAJSHAHI</h1>
-                <p>System Changelog & Release Notes</p>
+<main class="container">
+    <!-- Developer Profile Card -->
+    <section class="developer-card" aria-label="Developer Information">
+        <div class="developer-main">
+            <img src="//Utsab Sarker.png" alt="Utsab Sarker" class="developer-avatar">
+            <div class="developer-info">
+                <span class="developer-label">Developer</span>
+                <div class="developer-name">Utsab Sarker</div>
+                <div class="developer-meta">
+                    <span class="developer-meta-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:sarker.utsab@proton.me">sarker.utsab@proton.me</a>
+                    </span>
+                    <span class="developer-meta-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:+8801745668545">+880 1745-668545</a>
+                    </span>
+                    <span class="developer-meta-item">
+                        <i class="fa-solid fa-globe"></i>
+                        <a href="https://utsab.pro.bd" target="_blank" rel="noopener noreferrer">utsab.pro.bd</a>
+                    </span>
+                </div>
             </div>
         </div>
-        <div class="header-actions">
+        <div class="developer-controls">
             <a href="../" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Cover Page</a>
             <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Toggle Theme">
                 <i class="fa-solid fa-moon" id="themeIcon"></i>
             </button>
         </div>
-    </div>
-</header>
+    </section>
 
-<main class="container">
     <!-- Release Overview -->
     <section class="release-hero">
         <div class="release-badges">
-            <span class="badge badge-type"><i class="fa-solid fa-code-branch"></i> Update Type: Theme updated & fixed error</span>
-            <span class="badge badge-date"><i class="fa-regular fa-clock"></i> December 14, 2026 • 1:31:12 PM</span>
+            <span class="badge badge-type"><i class="fa-solid fa-code-branch"></i> Update Type: Theme updated &amp; fixed error</span>
+            <span class="badge badge-date"><i class="fa-regular fa-clock"></i> December 14, 2026 &bull; 1:31:12 PM</span>
         </div>
-        <h2>Release Summary & Technical Changelog</h2>
+        <h2>Release Summary &amp; Technical Changelog</h2>
         <p>NGDC Assignment Cover Page জেনারেটরের ইউজার এক্সপেরিয়েন্স, অটো-ফিল লজিক, পেজ কালার থিম এবং A4 লেআউট অ্যালাইনমেন্টে নিচের পরিবর্তনগুলো যুক্ত করা হয়েছে।</p>
     </section>
 
@@ -481,7 +517,7 @@
             <div class="update-header">
                 <div class="update-title">
                     <span class="update-icon"><i class="fa-solid fa-bug-slash"></i></span>
-                    <span>1. Teacher Name Autocomplete & History Bug Fix</span>
+                    <span>1. Teacher Name Autocomplete &amp; History Bug Fix</span>
                 </div>
                 <span class="tag-pill tag-fix">Bug Fixed</span>
             </div>
@@ -499,7 +535,7 @@
             <div class="update-header">
                 <div class="update-title">
                     <span class="update-icon"><i class="fa-solid fa-user-lock"></i></span>
-                    <span>2. Smart Teacher Designation & Department Auto-Lock</span>
+                    <span>2. Smart Teacher Designation &amp; Department Auto-Lock</span>
                 </div>
                 <span class="tag-pill tag-logic">Automation</span>
             </div>
@@ -570,8 +606,8 @@
             </p>
             <div class="code-block">
 const pageColors = {<br>
-  white: <span class="code-highlight">'#ffffff'</span>, <span class="code-comment">// <span class="color-swatch" style="background:#ffffff;"></span>Classic Pure White</span><br>
-  offwhite: <span class="code-highlight">'#faf7ee'</span> <span class="code-comment">// <span class="color-swatch" style="background:#faf7ee;"></span>Subtle Off-White derived from NGDC Logo Gold (#C8A545)</span><br>
+&nbsp;&nbsp;white: <span class="code-highlight">'#ffffff'</span>, <span class="code-comment">// <span class="color-swatch" style="background:#ffffff;"></span>Classic Pure White</span><br>
+&nbsp;&nbsp;offwhite: <span class="code-highlight">'#faf7ee'</span> <span class="code-comment">// <span class="color-swatch" style="background:#faf7ee;"></span>Subtle Off-White derived from NGDC Logo Gold (#C8A545)</span><br>
 };
             </div>
         </article>
@@ -581,9 +617,9 @@ const pageColors = {<br>
             <div class="update-header">
                 <div class="update-title">
                     <span class="update-icon"><i class="fa-solid fa-arrows-up-down"></i></span>
-                    <span>4. A4 Layout Spacing & Signature Positioning</span>
+                    <span>4. A4 Layout Spacing &amp; Signature Positioning</span>
                 </div>
-                <span class="tag-pill tag-layout">UI & Layout</span>
+                <span class="tag-pill tag-layout">UI &amp; Layout</span>
             </div>
             <p class="update-desc">
                 কভার পেজের এলিমেন্টগুলোর মধ্যে ভারসাম্য বজায় রাখতে ভার্টিক্যাল স্পেসিং আপডেট করা হয়েছে:
@@ -600,10 +636,6 @@ const pageColors = {<br>
 
     </div>
 </main>
-
-<footer class="site-footer">
-    Designed & Developed by, <a href="https://www.facebook.com/utsabsarker.arup" target="_blank" rel="noopener noreferrer">Utsab Sarker</a>
-</footer>
 
 <script>
     function toggleTheme() {
