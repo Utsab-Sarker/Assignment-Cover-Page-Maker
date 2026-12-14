@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Log — NGDC Assignment Cover Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --primary-light: #2b6cb0;
+            --accent: #2f855a;
+            --gold: #C8A545;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e0;
+            --code-bg: #f1f5f9;
+            --code-text: #0f172a;
+            --badge-bg: rgba(43, 108, 176, 0.1);
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --code-bg: #0b1120;
+            --code-text: #e2e8f0;
+            --badge-bg: rgba(56, 189, 248, 0.12);
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .site-header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-logo {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+        }
+
+        .header-text h1 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-light);
+            letter-spacing: -0.3px;
+        }
+
+        .header-text p {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 14px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary-light);
+        }
+
+        .theme-toggle {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary-light);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            width: 100%;
+            margin: 28px auto 40px;
+            padding: 0 16px;
+            flex: 1;
+        }
+
+        /* Release Hero Card */
+        .release-hero {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 26px 28px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .release-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-light), var(--gold));
+        }
+
+        .release-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-type {
+            background: var(--badge-bg);
+            color: var(--primary-light);
+            border: 1px solid rgba(43, 108, 176, 0.25);
+        }
+
+        .badge-date {
+            background: rgba(200, 165, 69, 0.14);
+            color: #9c7a1c;
+            border: 1px solid rgba(200, 165, 69, 0.35);
+        }
+
+        [data-theme="dark"] .badge-date {
+            color: #e6c665;
+        }
+
+        .release-hero h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+
+        .release-hero p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Update Cards */
+        .changelog-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .update-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .update-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .update-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16.5px;
+            font-weight: 700;
+        }
+
+        .update-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--badge-bg);
+            color: var(--primary-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .tag-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 6px;
+            letter-spacing: 0.4px;
+        }
+
+        .tag-fix {
+            background: rgba(239, 68, 68, 0.12);
+            color: #dc2626;
+        }
+
+        [data-theme="dark"] .tag-fix {
+            color: #f87171;
+        }
+
+        .tag-logic {
+            background: rgba(47, 133, 90, 0.14);
+            color: #2f855a;
+        }
+
+        [data-theme="dark"] .tag-logic {
+            color: #4ade80;
+        }
+
+        .tag-theme {
+            background: rgba(200, 165, 69, 0.18);
+            color: #9c7a1c;
+        }
+
+        [data-theme="dark"] .tag-theme {
+            color: #facc15;
+        }
+
+        .tag-layout {
+            background: rgba(124, 58, 237, 0.12);
+            color: #7c3aed;
+        }
+
+        [data-theme="dark"] .tag-layout {
+            color: #a78bfa;
+        }
+
+        .update-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        /* Rule Table */
+        .rules-table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--bg-color);
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-lock {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            background: rgba(47, 133, 90, 0.12);
+            color: #2f855a;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .status-lock {
+            color: #4ade80;
+        }
+
+        .status-manual {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11.5px;
+            background: rgba(234, 179, 8, 0.15);
+            color: #a16207;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        [data-theme="dark"] .status-manual {
+            color: #facc15;
+        }
+
+        /* Code Snippet Box */
+        .code-block {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            background: var(--code-bg);
+            color: var(--code-text);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 14px;
+            overflow-x: auto;
+            line-height: 1.55;
+        }
+
+        .code-comment {
+            color: #64748b;
+        }
+
+        .code-highlight {
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+
+        .color-swatch {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+            border: 1px solid var(--border-color);
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+
+        /* Footer */
+        .site-footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            padding: 20px;
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+
+        .site-footer a {
+            color: var(--primary-light);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .site-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .header-text h1 {
+                font-size: 14.5px;
+            }
+            .release-hero {
+                padding: 20px;
+            }
+            .update-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+<header class="site-header">
+    <div class="header-inner">
+        <div class="header-brand">
+            <img src="https://upload.wikimedia.org/wikipedia/en/3/30/Rajshahi-new-govt-degree-college-logo.png"
+                 alt="NGDC Logo"
+                 class="header-logo">
+            <div class="header-text">
+                <h1>NEW GOVT. DEGREE COLLEGE, RAJSHAHI</h1>
+                <p>System Changelog & Release Notes</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <a href="../" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Cover Page</a>
+            <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn" title="Toggle Theme">
+                <i class="fa-solid fa-moon" id="themeIcon"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Release Overview -->
+    <section class="release-hero">
+        <div class="release-badges">
+            <span class="badge badge-type"><i class="fa-solid fa-code-branch"></i> Update Type: Theme updated & fixed error</span>
+            <span class="badge badge-date"><i class="fa-regular fa-clock"></i> December 14, 2026 • 1:31:12 PM</span>
+        </div>
+        <h2>Release Summary & Technical Changelog</h2>
+        <p>NGDC Assignment Cover Page জেনারেটরের ইউজার এক্সপেরিয়েন্স, অটো-ফিল লজিক, পেজ কালার থিম এবং A4 লেআউট অ্যালাইনমেন্টে নিচের পরিবর্তনগুলো যুক্ত করা হয়েছে।</p>
+    </section>
+
+    <!-- Changelog Cards -->
+    <div class="changelog-list">
+
+        <!-- 1. Teacher Suggestion Bug Fix -->
+        <article class="update-card">
+            <div class="update-header">
+                <div class="update-title">
+                    <span class="update-icon"><i class="fa-solid fa-bug-slash"></i></span>
+                    <span>1. Teacher Name Autocomplete & History Bug Fix</span>
+                </div>
+                <span class="tag-pill tag-fix">Bug Fixed</span>
+            </div>
+            <p class="update-desc">
+                পূর্বে স্যারের নাম টাইপ করার সময় প্রতি অক্ষর ইনপুট দেওয়ার সাথে সাথে অসম্পূর্ণ শব্দগুলো (যেমন: <code>N</code>, <code>Na</code>, <code>Nas</code>, <code>Nase</code>) <code>localStorage</code> হিস্টোরিতে সেভ হয়ে সাজেশন ড্রপডাউনে চলে আসত। এখন ফর্ম ও শিক্ষক ইনপুটে ব্রাউজার অটোফিল বন্ধ করা হয়েছে এবং <code>inTeacherName</code> ফিল্ডের জন্য লোকাল হিস্টোরি সেভিং বন্ধ করে শুধু প্রিসেট শিক্ষকদের তালিকা থেকেই ফিল্টারড সাজেশন দেখানো হচ্ছে। তবে তালিকার বাইরের যেকোনো নামও স্বাভাবিকভাবে লেখা যাবে।
+            </p>
+            <div class="code-block">
+<span class="code-comment">// Disabled partial typing history on Teacher Name field</span><br>
+{ input: <span class="code-highlight">'inTeacherName'</span>, listId: <span class="code-highlight">'teacherSuggestions'</span>, preset: teachersList, allowHistory: <span class="code-highlight">false</span> }
+            </div>
+        </article>
+
+        <!-- 2. Smart Teacher Designation & Department Auto-Lock -->
+        <article class="update-card">
+            <div class="update-header">
+                <div class="update-title">
+                    <span class="update-icon"><i class="fa-solid fa-user-lock"></i></span>
+                    <span>2. Smart Teacher Designation & Department Auto-Lock</span>
+                </div>
+                <span class="tag-pill tag-logic">Automation</span>
+            </div>
+            <p class="update-desc">
+                শিক্ষকের নাম অনুযায়ী পদবি (Designation) এবং বিভাগ (Department) স্বয়ংক্রিয়ভাবে নির্ধারণ ও লক করার নিয়ম যুক্ত করা হয়েছে:
+            </p>
+            <div class="rules-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Teacher Name / Keyword</th>
+                            <th>Designation</th>
+                            <th>Department</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Md. Ebrahim Hosain</strong></td>
+                            <td>Lecturer <span class="status-lock">Auto-Locked</span></td>
+                            <td>Accounting <span class="status-lock">Auto-Locked</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kabita Sanyal</strong></td>
+                            <td>Associate Professor <span class="status-lock">Auto-Locked</span></td>
+                            <td>Accounting <span class="status-lock">Auto-Locked</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sandip Sarkar</strong></td>
+                            <td>Assistant Professor <span class="status-lock">Auto-Locked</span></td>
+                            <td>History <span class="status-lock">Auto-Locked</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sharmin Sultana</strong></td>
+                            <td>Assistant Professor <span class="status-lock">Auto-Locked</span></td>
+                            <td>Economics <span class="status-lock">Auto-Locked</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Eusuf Abdullah</strong></td>
+                            <td>Lecturer (Adjunct) <span class="status-lock">Auto-Locked</span></td>
+                            <td>ICT <span class="status-lock">Auto-Locked</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tariqul / Naser / Sohel Sir</strong></td>
+                            <td><span class="status-manual">Manual Select</span></td>
+                            <td>Accounting <span class="status-lock">Auto-Locked</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Other Teachers</strong></td>
+                            <td><span class="status-manual">Manual Select</span></td>
+                            <td><span class="status-manual">Manual Select</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <!-- 3. Page Color Theme Addition -->
+        <article class="update-card">
+            <div class="update-header">
+                <div class="update-title">
+                    <span class="update-icon"><i class="fa-solid fa-palette"></i></span>
+                    <span>3. Page Color Selector (College Logo Off-White Tint)</span>
+                </div>
+                <span class="tag-pill tag-theme">Theme Update</span>
+            </div>
+            <p class="update-desc">
+                পেজ প্রিভিউ হেডারে <strong>Style</strong> সিলেক্টরের পাশাপাশি নতুন <strong>Page Color</strong> অপশন যুক্ত করা হয়েছে। এটি প্রিভিউ, ডিরেক্ট PDF ডাউনলোড এবং প্রিন্ট—সব ক্ষেত্রেই কাজ করবে:
+            </p>
+            <div class="code-block">
+const pageColors = {<br>
+  white: <span class="code-highlight">'#ffffff'</span>, <span class="code-comment">// <span class="color-swatch" style="background:#ffffff;"></span>Classic Pure White</span><br>
+  offwhite: <span class="code-highlight">'#faf7ee'</span> <span class="code-comment">// <span class="color-swatch" style="background:#faf7ee;"></span>Subtle Off-White derived from NGDC Logo Gold (#C8A545)</span><br>
+};
+            </div>
+        </article>
+
+        <!-- 4. A4 Cover Page Vertical Spacing & Alignment -->
+        <article class="update-card">
+            <div class="update-header">
+                <div class="update-title">
+                    <span class="update-icon"><i class="fa-solid fa-arrows-up-down"></i></span>
+                    <span>4. A4 Layout Spacing & Signature Positioning</span>
+                </div>
+                <span class="tag-pill tag-layout">UI & Layout</span>
+            </div>
+            <p class="update-desc">
+                কভার পেজের এলিমেন্টগুলোর মধ্যে ভারসাম্য বজায় রাখতে ভার্টিক্যাল স্পেসিং আপডেট করা হয়েছে:
+            </p>
+            <div class="code-block">
+<span class="code-comment">/* 1. ASSIGNMENT box to Course Title gap (2x) */</span><br>
+.assignment-box-wrapper { margin-bottom: <span class="code-highlight">76px</span>; } <span class="code-comment">/* previously 38px */</span><br><br>
+<span class="code-comment">/* 2. Submission Date to Submitted By/To table gap (2x) */</span><br>
+.course-details { margin: 0 auto <span class="code-highlight">84px</span>; } <span class="code-comment">/* previously 42px */</span><br><br>
+<span class="code-comment">/* 3. Table bottom to Signature of Course Teacher gap (1.80x) */</span><br>
+.signature-container { margin: <span class="code-highlight">76px</span> auto 0; } <span class="code-comment">/* scaled 1.80x from 42px */</span>
+            </div>
+        </article>
+
+    </div>
+</main>
+
+<footer class="site-footer">
+    Designed & Developed by, <a href="https://www.facebook.com/utsabsarker.arup" target="_blank" rel="noopener noreferrer">Utsab Sarker</a>
+</footer>
+
+<script>
+    function toggleTheme() {
+        const body = document.body;
+        const icon = document.getElementById('themeIcon');
+        if (body.getAttribute('data-theme') === 'light') {
+            body.setAttribute('data-theme', 'dark');
+            icon.className = 'fa-solid fa-sun';
+        } else {
+            body.setAttribute('data-theme', 'light');
+            icon.className = 'fa-solid fa-moon';
+        }
+    }
+</script>
+
+</body>
+</html>
