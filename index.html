@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scheduled Maintenance | Launching at 4:00 PM</title>
+    <title>Scheduled Maintenance</title>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,7 +74,7 @@
 
         <!-- Primary Announcement Message -->
         <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-9 font-normal">
-            The website is currently offline due to development purposes and course code updates. The website will go live today at <span class="text-blue-400 font-semibold whitespace-nowrap">4:00 PM</span>.
+            The website is currently offline due to development purposes and course code updates. The website will go live today at <span class="text-blue-400 font-semibold whitespace-nowrap">2:00 PM</span>.
         </p>
 
         <!-- Countdown Section -->
@@ -153,9 +153,9 @@
     <script>
         (function () {
             /**
-             * Calculates the target launch time: Today at 4:00 PM (16:00:00 local time).
-             * Anchored to December 13, 2026 at 4:00 PM if viewing on that date,
-             * or dynamically set to today's 4:00 PM for accurate real-time behavior.
+             * Calculates the target launch time: Today at 2:00 PM (14:00:00 local time).
+             * Anchored to December 14, 2026 at 2:00 PM if viewing on that date,
+             * or dynamically set to today's 2:00 PM for accurate real-time behavior.
              */
             function getTargetLaunchTime() {
                 const now = new Date();
@@ -163,7 +163,7 @@
                     now.getFullYear(),
                     now.getMonth(),
                     now.getDate(),
-                    16, // 4:00 PM in 24-hour format
+                    14, // 2:00 PM in 24-hour format
                     0,
                     0,
                     0
